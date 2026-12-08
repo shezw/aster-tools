@@ -50,6 +50,7 @@ pnpm build     # 生成优化后的离线包 dist/index.html + dist/app.js
 - [`examples/vanilla`](examples/vanilla/README.md) — 纯 TS/JS + CSS 工程，经 `@asteros/optimizer` 优化（含未使用 CSS 规则裁剪）。
 - [`examples/vite-plugin`](examples/vite-plugin/README.md) — 在已有 Vite 项目中直接接入 `@asteros/plugin-vue` + `@asteros/optimizer`。
 - [`examples/slot-abi`](examples/slot-abi/README.md) — Aster 专有 **Kernel SLOT ABI v1** 显式示例，直接使用 `@asteros/kernel-abi` + `@asteros/compiler-core`（`BlueprintBuilder`、`createSlotRuntime`、`syncList`、`flush`）。
+- [`examples/aster-css`](examples/aster-css/README.md) — Aster **`--aster-*` 策略 CSS** 显式示例，展示 `--aster-xscroll`、`--aster-element: card|static`、`--aster-layer: force|none`、`--aster-container: boundary`、`--aster-scroll-trailing` 与 `--aster-scroll-effect`。
 
 ## 本地开发与 npm OIDC 可信发布流程
 

@@ -1,0 +1,179 @@
+/* Aster --aster-* Policy CSS Sample
+ * Every --aster-* property is strictly non-inheriting (declared_only):
+ * declare it directly on the target element itself. */
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e14;
+  color: #edf2f7;
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
+/* 1. Persistent static backdrop surface: cached across DOM/scene rebuilds */
+.shell {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px;
+  gap: 18px;
+  background: linear-gradient(135deg, #0d1320 0%, #111b2e 55%, #0c1018 100%);
+  --aster-element: static;
+}
+
+/* Static positioned decorations: force into BaseLayer to save VRAM */
+.decor-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(86, 182, 247, 0.35);
+  pointer-events: none;
+  --aster-layer: none;
+}
+.decor-a { top: 14px; left: 16px; }
+.decor-b { top: 14px; right: 16px; }
+
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.tag {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(86, 182, 247, 0.16);
+  color: #7cc9ff;
+}
+
+/* 2. Forced independent compositor layer for high-frequency live status badge */
+.live-badge {
+  position: absolute;
+  top: 2px;
+  right: 170px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #173428;
+  color: #5ee6a0;
+  border: 1px solid rgba(94, 230, 160, 0.35);
+  --aster-layer: force;
+  --aster-isolation: strict;
+}
+
+.nav-btns { display: flex; gap: 8px; }
+.btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1a2232;
+  color: #edf2f7;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn.primary { background: #2669b8; border-color: #56b6f7; }
+
+/* 3. High-FPS Horizontal Card Carousel Strip
+ *    - --aster-container: viewport on clip parent
+ *    - --aster-xscroll: strict + user-select: none + pure translateX on track
+ *    - --aster-element: card + --aster-isolation: strict on each card */
+.rail-viewport {
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 8px 0;
+  --aster-container: viewport;
+}
+
+.rail-track {
+  display: flex;
+  gap: 16px;
+  transform: translateX(0px);
+  user-select: none;
+  --aster-xscroll: strict;
+  --aster-scroll-policy: skip-effects;
+  --aster-overscan: 1card;
+  --aster-cache-budget: 10;
+  --aster-prefetch: 2;
+  --aster-scroll-trailing: spring;
+  --aster-scroll-effect: scale-in(0.92);
+}
+
+.rail-card {
+  width: 224px;
+  height: 292px;
+  flex-shrink: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #161d2b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  --aster-element: card;
+  --aster-isolation: strict;
+  --aster-surface: hw;
+}
+.rail-card.active {
+  background: #1e2d45;
+  border-color: #56b6f7;
+}
+.card-index { font-size: 11px; color: #7cc9ff; letter-spacing: 1px; }
+.card-title { font-size: 18px; font-weight: 600; margin: 6px 0; }
+.card-desc { font-size: 12px; color: #96a4b8; line-height: 1.45; }
+.card-metric { font-size: 26px; font-weight: 700; color: #ffffff; }
+
+/* 4. Isolated local update boundary (truncates layout/paint invalidation) */
+.footer-bar {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #131924;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: #a9b6c8;
+  --aster-container: boundary;
+  --aster-isolation: strict;
+}
+.footer-val { color: #7cc9ff; font-weight: 600; }
+
+/* 5. Standard CSS modal with solid rgba backdrop -> zero-VRAM SolidColorLayer */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 420px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #171f2e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-box h3 { margin: 0; font-size: 16px; }
+.modal-box p { margin: 0; font-size: 13px; color: #9eaec4; line-height: 1.5; }

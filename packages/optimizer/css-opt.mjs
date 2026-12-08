@@ -1,9 +1,26 @@
 /* Aster | @asteros/optimizer | CSS Minifier, Dead-Rule Pruner & Embedded Diagnostics */
 import esbuild from 'esbuild';
 
+const KNOWN_ASTER_PROPS = new Set([
+  '--aster-container',
+  '--aster-xscroll',
+  '--aster-yscroll',
+  '--aster-element',
+  '--aster-item',
+  '--aster-scroll-policy',
+  '--aster-layer',
+  '--aster-isolation',
+  '--aster-overscan',
+  '--aster-cache-budget',
+  '--aster-prefetch',
+  '--aster-surface',
+  '--aster-scroll-trailing',
+  '--aster-scroll-effect',
+]);
+
 /**
  * Scan CSS for properties that can cause heavy software rasterization or network
- * stalls on embedded Aster targets (MCU/RTOS/low-power Linux).
+ * stalls on embedded Aster targets, and validate --aster-* policy CSS hints.
  */
 export function diagnoseCss(cssText, filename = 'styles.css') {
   const warnings = [];
@@ -26,6 +43,34 @@ export function diagnoseCss(cssText, filename = 'styles.css') {
     }
     if (/(?:^|[;{\s])filter\s*:\s*[^;]*blur\(/i.test(line)) {
       warnings.push({ file: filename, line: ln, code: 'CSS_FILTER_BLUR', message: 'CSS filter: blur() triggers offscreen layer allocation; use sparingly on low-RAM boards.' });
+    }
+    for (const m of line.matchAll(/(--aster-[a-z0-9-]+)\s*:\s*([^;}\n]+)/gi)) {
+      const prop = m[1].toLowerCase();
+      const val = m[2].replace(/\/\*[\s\S]*?\*\//g, '').trim().toLowerCase();
+      if (!KNOWN_ASTER_PROPS.has(prop)) {
+        warnings.push({ file: filename, line: ln, code: 'ASTER_UNKNOWN_PROP', message: `Unknown Aster policy property "${prop}".` });
+      } else if (prop === '--aster-layer' && !['auto', 'force', 'none'].includes(val)) {
+        warnings.push({ file: filename, line: ln, code: 'ASTER_INVALID_VALUE', message: `Invalid --aster-layer value "${val}" (expected auto | force | none).` });
+      } else if (prop === '--aster-surface' && !['auto', 'hw', 'cpu'].includes(val)) {
+        warnings.push({ file: filename, line: ln, code: 'ASTER_INVALID_VALUE', message: `Invalid --aster-surface value "${val}" (expected auto | hw | cpu).` });
+      } else if (prop === '--aster-isolation' && !['none', 'paint', 'layout', 'strict'].includes(val)) {
+        warnings.push({ file: filename, line: ln, code: 'ASTER_INVALID_VALUE', message: `Invalid --aster-isolation value "${val}" (expected none | paint | layout | strict).` });
+      }
+    }
+  }
+  // Check that rule blocks using --aster-xscroll / --aster-yscroll (non-none) also declare user-select: none
+  const stripped = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const body = m[2];
+    const scrollMatch = body.match(/--aster-[xy]scroll\s*:\s*([a-z-]+)/i);
+    if (scrollMatch && scrollMatch[1].toLowerCase() !== 'none' && !/user-select\s*:\s*none/i.test(body)) {
+      const prefixLines = stripped.slice(0, m.index).split('\n').length;
+      warnings.push({
+        file: filename,
+        line: prefixLines,
+        code: 'ASTER_SCROLL_USER_SELECT',
+        message: `${m[1].trim()} declares ${scrollMatch[0]} without "user-select: none" (required to prevent drag text selection).`,
+      });
     }
   }
   return warnings;

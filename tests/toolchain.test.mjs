@@ -84,6 +84,37 @@ test('@asteros/optimizer CSS minification, unused-rule pruning, and embedded MCU
   assert.ok(opt.code.includes('.glass'));
 });
 
+test('@asteros/optimizer validates --aster-* policy CSS hints and preserves them in output', async () => {
+  const bad = `
+    .track { --aster-xscroll: strict; --aster-typoo: 1; --aster-layer: bogus; }
+  `;
+  const badCodes = new Set(diagnoseCss(bad, 'bad.css').map((w) => w.code));
+  assert.ok(badCodes.has('ASTER_UNKNOWN_PROP'));
+  assert.ok(badCodes.has('ASTER_INVALID_VALUE'));
+  assert.ok(badCodes.has('ASTER_SCROLL_USER_SELECT'));
+
+  const sampleCss = await readFile(join(REPO_ROOT, 'examples/aster-css/src/styles.css'), 'utf8');
+  assert.deepEqual(diagnoseCss(sampleCss, 'styles.css'), []);
+
+  const res = optimizeCss(sampleCss, { filename: 'styles.css', minify: true });
+  for (const [prop, val] of [
+    ['--aster-element', 'static'],
+    ['--aster-container', 'viewport'],
+    ['--aster-xscroll', 'strict'],
+    ['--aster-overscan', '1card'],
+    ['--aster-cache-budget', '10'],
+    ['--aster-prefetch', '2'],
+    ['--aster-scroll-trailing', 'spring'],
+    ['--aster-scroll-effect', 'scale-in(.92)'],
+    ['--aster-layer', 'force'],
+    ['--aster-layer', 'none'],
+    ['--aster-container', 'boundary'],
+  ]) {
+    const escaped = val.replace(/[().]/g, '\\$&');
+    assert.match(res.code, new RegExp(`${prop}:\\s*${escaped}`), `minified CSS must preserve ${prop}: ${val}`);
+  }
+});
+
 test('create-aster-app detectPm supports npm, pnpm, and bun', () => {
   assert.equal(detectPm('npm'), 'npm');
   assert.equal(detectPm('pnpm'), 'pnpm');

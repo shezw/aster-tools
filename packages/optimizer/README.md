@@ -5,7 +5,7 @@ Offline JS `-O2/-Os` closed-world static optimizer and CSS minifier / conservati
 ## Features
 
 - **JS `-O2` Optimizer (`optimizeJs`)**: Closed-world small-function inlining, static `Object.prototype.hasOwnProperty` -> `Object.hasOwn` lowering, post-inline constant folding, dead-branch elimination, and `esbuild` syntax/whitespace minification.
-- **CSS Optimizer (`optimizeCss` / `diagnoseCss`)**: Minification via `esbuild`, optional conservative top-level unused selector pruning against HTML/JS tokens, and embedded performance warnings (`@import`, remote `url(http...)`, `backdrop-filter`, oversized `box-shadow` blur, `filter: blur()`).
+- **CSS Optimizer (`optimizeCss` / `diagnoseCss`)**: Minification via `esbuild`, optional conservative top-level unused selector pruning (including binary `.astb` SLOT blueprints), embedded performance warnings (`@import`, remote `url(http...)`, `backdrop-filter`, oversized `box-shadow` blur, `filter: blur()`), and `--aster-*` policy CSS validation (unknown property names, invalid enum values, missing `user-select: none` on `--aster-xscroll`/`--aster-yscroll`).
 - **Bundler Plugins**: `asterOptimizerEsbuildPlugin()` and `asterOptimizerVitePlugin()`.
 - **Standalone CLI (`aster-opt`)**: Optimize standalone JS/CSS files or an entire built `dist/` bundle.
 

@@ -50,6 +50,7 @@ Every scaffold template and integration mode has a verified runnable sample unde
 - [`examples/vanilla`](examples/vanilla/README.md) — Pure TS/JS + CSS optimized with `@asteros/optimizer` (including unused CSS pruning).
 - [`examples/vite-plugin`](examples/vite-plugin/README.md) — Drop-in `@asteros/plugin-vue` + `@asteros/optimizer` inside an existing Vite project.
 - [`examples/slot-abi`](examples/slot-abi/README.md) — Explicit Aster **Kernel SLOT ABI v1** sample using `@asteros/kernel-abi` + `@asteros/compiler-core` (`BlueprintBuilder`, `createSlotRuntime`, `syncList`, `flush`) directly.
+- [`examples/aster-css`](examples/aster-css/README.md) — Aster **`--aster-*` Policy CSS** sample demonstrating `--aster-xscroll`, `--aster-element: card|static`, `--aster-layer: force|none`, `--aster-container: boundary`, `--aster-scroll-trailing`, and `--aster-scroll-effect`.
 
 ## Development & Release (npm OIDC Trusted Publishing)
 

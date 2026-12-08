@@ -42,6 +42,21 @@ importers:
         specifier: ^3.5.13
         version: 3.5.47(typescript@5.9.3)
 
+  examples/aster-css:
+    devDependencies:
+      '@asteros/optimizer':
+        specifier: workspace:*
+        version: link:../../packages/optimizer
+      create-aster-app:
+        specifier: workspace:*
+        version: link:../../packages/create-aster-app
+      esbuild:
+        specifier: ^0.25.0
+        version: 0.25.12
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+
   examples/react:
     dependencies:
       '@asteros/compiler-core':
