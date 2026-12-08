@@ -72,13 +72,13 @@ pnpm run pack:check    # Audits packed tarballs for zero workspace:* leaks & OID
    - Organization / user: `shezw`
    - Repository: `aster-tools`
    - Workflow filename: `release.yml`
-3. **Future releases (zero `NPM_TOKEN`)**:
+3. **Future releases (zero `NPM_TOKEN`, fully automatic on `v*` tag push)**:
    ```bash
    pnpm run bump 0.1.1
    git commit -am "chore(release): v0.1.1"
    git tag v0.1.1 && git push origin main --tags
    ```
-   Publish the GitHub Release for `v0.1.1` (or trigger `Release to npm (OIDC Trusted Publishing)` via Actions `workflow_dispatch`), and GitHub Actions automatically verifies and publishes all updated packages with `--provenance`.
+   Pushing any `v*` tag automatically verifies the repo, publishes all updated packages to npm via OIDC (`--provenance`), and creates the GitHub Release.
 
 ## License
 

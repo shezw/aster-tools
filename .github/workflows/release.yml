@@ -1,6 +1,9 @@
 name: Release to npm (OIDC Trusted Publishing)
 
 on:
+  push:
+    tags:
+      - 'v*'
   release:
     types: [published]
   workflow_dispatch:
@@ -15,7 +18,7 @@ jobs:
     name: Verify & Publish Packages via npm OIDC
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
 
     steps:
@@ -53,3 +56,16 @@ jobs:
           else
             pnpm run publish:oidc
           fi
+
+      - name: Create GitHub Release for tag
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}/releases" \
+            -d "{\"tag_name\":\"${TAG_NAME}\",\"name\":\"${TAG_NAME}\",\"generate_release_notes\":true}" \
+            || echo "Release for ${TAG_NAME} already exists"

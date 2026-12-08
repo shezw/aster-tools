@@ -73,13 +73,13 @@ pnpm run pack:check    # 校验全部 6 个 tarball 无 workspace:* 泄漏且符
    - Repository：`aster-tools`
    - Workflow filename：`release.yml`
    *(绑定完成后可将包发布策略设为“要求 2FA 且禁用长效 Token”，实现真正的零密钥 CI 发版。)*
-3. **后续所有发版（无需 `NPM_TOKEN`）**：
+3. **后续所有发版（无需 `NPM_TOKEN`，推 `v*` tag 全自动发布）**：
    ```bash
    pnpm run bump 0.1.1
    git commit -am "chore(release): v0.1.1"
    git tag v0.1.1 && git push origin main --tags
    ```
-   在 GitHub 网页为 `v0.1.1` 发布 Release（或在 Actions 页面手动触发 `release.yml`），Workflow 会自动跑完测试并以 `--provenance` 通过 OIDC 发布全部有版本更新的子包。
+   推送任意 `v*` tag 后，Workflow 会自动跑完测试、通过 OIDC（`--provenance`）把有更新的子包发布到 npm，并自动创建对应的 GitHub Release，全程零手动点击。
 
 ## 开源许可
 
