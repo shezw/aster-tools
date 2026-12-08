@@ -1,0 +1,17 @@
+{
+  "name": "@asteros/example-vanilla-js-css",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "aster build",
+    "inspect": "aster inspect",
+    "build:dev": "aster build --no-minify --no-optimize"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "@asteros/optimizer": "workspace:*",
+    "create-aster-app": "workspace:*"
+  }
+}

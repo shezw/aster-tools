@@ -1,0 +1,45 @@
+{
+  "name": "@asteros/optimizer",
+  "version": "0.1.0",
+  "description": "Aster offline JS -O2/-Os closed-world static optimizer, CSS minifier/diagnostics, and esbuild/Vite plugins",
+  "license": "BSD-3-Clause",
+  "author": "shezw <hello@shezw.com> (https://shezw.com)",
+  "homepage": "https://github.com/shezw/aster-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shezw/aster-tools.git",
+    "directory": "packages/optimizer"
+  },
+  "bugs": {
+    "url": "https://github.com/shezw/aster-tools/issues"
+  },
+  "keywords": ["aster", "asteros", "optimizer", "javascript", "css", "esbuild", "vite", "embedded"],
+  "type": "module",
+  "main": "./index.mjs",
+  "bin": {
+    "aster-opt": "./bin/aster-opt.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./js": "./js-opt.mjs",
+    "./css": "./css-opt.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "js-opt.mjs",
+    "css-opt.mjs",
+    "bin/",
+    "README.md"
+  ],
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

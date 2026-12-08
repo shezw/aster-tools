@@ -1,0 +1,45 @@
+{
+  "name": "create-aster-app",
+  "version": "0.1.0",
+  "description": "Project scaffold and build/optimize/inspect CLI for Aster embedded Web apps (Vue 3, React, Vanilla JS/CSS) — works with npm, pnpm, and bun",
+  "license": "BSD-3-Clause",
+  "author": "shezw <hello@shezw.com> (https://shezw.com)",
+  "homepage": "https://github.com/shezw/aster-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shezw/aster-tools.git",
+    "directory": "packages/create-aster-app"
+  },
+  "bugs": {
+    "url": "https://github.com/shezw/aster-tools/issues"
+  },
+  "keywords": ["aster", "asteros", "create-app", "scaffold", "vue", "react", "vanilla", "embedded-web", "slot-abi"],
+  "type": "module",
+  "bin": {
+    "create-aster-app": "./bin/create-aster-app.mjs",
+    "aster": "./bin/aster-cli.mjs"
+  },
+  "exports": {
+    ".": "./bin/create-aster-app.mjs",
+    "./cli": "./bin/aster-cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "dependencies": {
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*",
+    "@asteros/optimizer": "workspace:*",
+    "@asteros/plugin-vue": "workspace:*",
+    "@asteros/plugin-react": "workspace:*",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

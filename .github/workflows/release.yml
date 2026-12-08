@@ -1,0 +1,55 @@
+name: Release to npm (OIDC Trusted Publishing)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run pnpm publish --dry-run without uploading to npm"
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    name: Verify & Publish Packages via npm OIDC
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      # npm Trusted Publishing (OIDC) requires npm >= 11.5.1.
+      # Omit setup-node's registry-url so no empty _authToken is written to .npmrc.
+      - name: Verify npm >= 11.5.1 for OIDC
+        run: |
+          npm --version
+          node -e 'const [maj,min,pat]=process.argv[1].split(".").map(Number); if(maj<11||(maj===11&&(min<5||(min===5&&pat<1)))) process.exit(1);' "$(npm --version)"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run full test suite & example builds
+        run: |
+          pnpm test
+          pnpm run build:examples
+          pnpm run pack:check
+
+      # Do NOT set NODE_AUTH_TOKEN / NPM_TOKEN here; leaving them unset allows
+      # npm/pnpm to exchange the GitHub OIDC token automatically.
+      - name: Publish packages via OIDC
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            pnpm run publish:dry-run
+          else
+            pnpm run publish:oidc
+          fi

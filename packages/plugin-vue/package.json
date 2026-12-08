@@ -1,0 +1,48 @@
+{
+  "name": "@asteros/plugin-vue",
+  "version": "0.1.0",
+  "description": "Compile Vue 3 SFC templates to Aster Kernel SLOT ABI v1 (.astb blueprints + fine-grained reactivity)",
+  "license": "BSD-3-Clause",
+  "author": "shezw <hello@shezw.com> (https://shezw.com)",
+  "homepage": "https://github.com/shezw/aster-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shezw/aster-tools.git",
+    "directory": "packages/plugin-vue"
+  },
+  "bugs": {
+    "url": "https://github.com/shezw/aster-tools/issues"
+  },
+  "keywords": ["aster", "asteros", "vue", "vue3", "esbuild", "vite", "slot-abi"],
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./runtime": "./runtime-vue.mjs",
+    "./esbuild": "./esbuild-plugin.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "compile-template.mjs",
+    "esbuild-plugin.mjs",
+    "runtime-vue.mjs",
+    "README.md"
+  ],
+  "dependencies": {
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*",
+    "@vue/compiler-dom": "^3.5.0",
+    "@vue/compiler-sfc": "^3.5.0",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

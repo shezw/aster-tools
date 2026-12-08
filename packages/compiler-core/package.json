@@ -1,0 +1,42 @@
+{
+  "name": "@asteros/compiler-core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Aster SLOT IR, .astb blueprint builder, diagnostics, and zero-wrapper commit runtime",
+  "license": "BSD-3-Clause",
+  "author": "shezw <hello@shezw.com> (https://shezw.com)",
+  "homepage": "https://github.com/shezw/aster-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shezw/aster-tools.git",
+    "directory": "packages/compiler-core"
+  },
+  "bugs": {
+    "url": "https://github.com/shezw/aster-tools/issues"
+  },
+  "keywords": ["aster", "asteros", "compiler", "slot-abi", "astb"],
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./runtime": "./runtime.mjs",
+    "./ir": "./ir.mjs",
+    "./diagnostics": "./diagnostics.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "ir.mjs",
+    "runtime.mjs",
+    "diagnostics.mjs",
+    "README.md"
+  ],
+  "dependencies": {
+    "@asteros/kernel-abi": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

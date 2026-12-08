@@ -1,0 +1,32 @@
+{
+  "name": "aster-tools",
+  "private": true,
+  "type": "module",
+  "license": "BSD-3-Clause",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:examples": "pnpm --filter './examples/*' run build",
+    "pack:check": "node scripts/pack-check.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "publish:dry-run": "node scripts/publish-packages.mjs --dry-run",
+    "publish:bootstrap": "node scripts/publish-packages.mjs --no-provenance",
+    "publish:oidc": "node scripts/publish-packages.mjs --provenance"
+  },
+  "devDependencies": {
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*",
+    "@asteros/optimizer": "workspace:*",
+    "@asteros/plugin-vue": "workspace:*",
+    "@asteros/plugin-react": "workspace:*",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0",
+    "vue": "^3.5.13",
+    "@vue/compiler-sfc": "^3.5.13",
+    "@vue/compiler-dom": "^3.5.13"
+  }
+}

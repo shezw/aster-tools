@@ -1,0 +1,20 @@
+{
+  "name": "@asteros/example-vite-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*",
+    "@asteros/plugin-vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@asteros/optimizer": "workspace:*",
+    "vite": "^6.2.0"
+  }
+}
