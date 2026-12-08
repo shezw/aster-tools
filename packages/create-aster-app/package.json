@@ -1,6 +1,6 @@
 {
   "name": "create-aster-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Project scaffold and build/optimize/inspect CLI for Aster embedded Web apps (Vue 3, React, Vanilla JS/CSS) — works with npm, pnpm, and bun",
   "license": "BSD-3-Clause",
   "author": "shezw <hello@shezw.com> (https://shezw.com)",
@@ -13,7 +13,17 @@
   "bugs": {
     "url": "https://github.com/shezw/aster-tools/issues"
   },
-  "keywords": ["aster", "asteros", "create-app", "scaffold", "vue", "react", "vanilla", "embedded-web", "slot-abi"],
+  "keywords": [
+    "aster",
+    "asteros",
+    "create-app",
+    "scaffold",
+    "vue",
+    "react",
+    "vanilla",
+    "embedded-web",
+    "slot-abi"
+  ],
   "type": "module",
   "bin": {
     "create-aster-app": "./bin/create-aster-app.mjs",

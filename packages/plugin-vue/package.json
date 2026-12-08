@@ -1,6 +1,6 @@
 {
   "name": "@asteros/plugin-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compile Vue 3 SFC templates to Aster Kernel SLOT ABI v1 (.astb blueprints + fine-grained reactivity)",
   "license": "BSD-3-Clause",
   "author": "shezw <hello@shezw.com> (https://shezw.com)",
@@ -13,7 +13,15 @@
   "bugs": {
     "url": "https://github.com/shezw/aster-tools/issues"
   },
-  "keywords": ["aster", "asteros", "vue", "vue3", "esbuild", "vite", "slot-abi"],
+  "keywords": [
+    "aster",
+    "asteros",
+    "vue",
+    "vue3",
+    "esbuild",
+    "vite",
+    "slot-abi"
+  ],
   "type": "module",
   "main": "./index.mjs",
   "exports": {

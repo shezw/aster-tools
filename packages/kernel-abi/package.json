@@ -1,6 +1,6 @@
 {
   "name": "@asteros/kernel-abi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Aster Kernel SLOT ABI v1 constants, TypeScript definitions, and .astb binary blueprint codec",
   "license": "BSD-3-Clause",
   "author": "shezw <hello@shezw.com> (https://shezw.com)",
@@ -13,7 +13,13 @@
   "bugs": {
     "url": "https://github.com/shezw/aster-tools/issues"
   },
-  "keywords": ["aster", "asteros", "embedded-web", "slot-abi", "astb"],
+  "keywords": [
+    "aster",
+    "asteros",
+    "embedded-web",
+    "slot-abi",
+    "astb"
+  ],
   "type": "module",
   "main": "./index.mjs",
   "types": "./index.d.ts",

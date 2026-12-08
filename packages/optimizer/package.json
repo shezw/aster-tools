@@ -1,6 +1,6 @@
 {
   "name": "@asteros/optimizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Aster offline JS -O2/-Os closed-world static optimizer, CSS minifier/diagnostics, and esbuild/Vite plugins",
   "license": "BSD-3-Clause",
   "author": "shezw <hello@shezw.com> (https://shezw.com)",
@@ -13,7 +13,16 @@
   "bugs": {
     "url": "https://github.com/shezw/aster-tools/issues"
   },
-  "keywords": ["aster", "asteros", "optimizer", "javascript", "css", "esbuild", "vite", "embedded"],
+  "keywords": [
+    "aster",
+    "asteros",
+    "optimizer",
+    "javascript",
+    "css",
+    "esbuild",
+    "vite",
+    "embedded"
+  ],
   "type": "module",
   "main": "./index.mjs",
   "bin": {

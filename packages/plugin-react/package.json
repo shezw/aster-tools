@@ -1,6 +1,6 @@
 {
   "name": "@asteros/plugin-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React TSX/JSX to Aster Kernel SLOT ABI v1 compiler plugin and zero-VDOM SLOT hook runtime",
   "license": "BSD-3-Clause",
   "author": "shezw <hello@shezw.com> (https://shezw.com)",
@@ -13,7 +13,16 @@
   "bugs": {
     "url": "https://github.com/shezw/aster-tools/issues"
   },
-  "keywords": ["aster", "asteros", "react", "jsx", "tsx", "esbuild", "vite", "slot-abi"],
+  "keywords": [
+    "aster",
+    "asteros",
+    "react",
+    "jsx",
+    "tsx",
+    "esbuild",
+    "vite",
+    "slot-abi"
+  ],
   "type": "module",
   "main": "./index.mjs",
   "exports": {
