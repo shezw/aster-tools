@@ -7,16 +7,19 @@ Official Web optimization toolchain, compiler plugins, and project scaffolds for
 ## Quick Start
 
 ```bash
-# Vue 3 -> Aster Kernel SLOT ABI v1 + JS/CSS optimizer
+# Standard Vue 3 (automatically compiled & optimized by @asteros/plugin-vue)
 npm create aster-app my-vue-app -- --template vue
 pnpm create aster-app my-vue-app --template vue
 bun create aster-app my-vue-app --template vue
 
-# React TSX -> Aster Kernel SLOT ABI v1 + JS/CSS optimizer
+# Standard React TSX (automatically compiled & optimized by @asteros/plugin-react)
 pnpm create aster-app my-react-app --template react
 
-# Vanilla JS/TS + CSS -> JS -O2 static optimizer + CSS pruner/diagnostics
+# Vanilla JS/TS + CSS (JS -O2 static optimizer + CSS pruner/diagnostics)
 pnpm create aster-app my-vanilla-app --template vanilla
+
+# Aster Kernel SLOT ABI v1 (direct BlueprintBuilder + createSlotRuntime, zero framework)
+pnpm create aster-app my-slot-app --template slot
 ```
 
 Then inside the created project:
@@ -42,10 +45,11 @@ pnpm build     # Outputs optimized dist/index.html + dist/app.js
 
 Every scaffold template and integration mode has a verified runnable sample under `examples/`:
 
-- [`examples/vue-slot`](examples/vue-slot/README.md) — Vue 3 SFC compiled to `.astb` SLOT blueprints + JS/CSS optimization.
-- [`examples/react-slot`](examples/react-slot/README.md) — React TSX compiled to `.astb` SlotBlocks + zero-VDOM hooks.
-- [`examples/vanilla-js-css`](examples/vanilla-js-css/README.md) — Zero-framework TS/JS + CSS optimized with `@asteros/optimizer` (including unused CSS pruning).
+- [`examples/vue`](examples/vue/README.md) — Standard Vue 3 SFC app; `@asteros/plugin-vue` compiles templates automatically at build time.
+- [`examples/react`](examples/react/README.md) — Standard React TSX app; `@asteros/plugin-react` compiles JSX automatically at build time.
+- [`examples/vanilla`](examples/vanilla/README.md) — Pure TS/JS + CSS optimized with `@asteros/optimizer` (including unused CSS pruning).
 - [`examples/vite-plugin`](examples/vite-plugin/README.md) — Drop-in `@asteros/plugin-vue` + `@asteros/optimizer` inside an existing Vite project.
+- [`examples/slot-abi`](examples/slot-abi/README.md) — Explicit Aster **Kernel SLOT ABI v1** sample using `@asteros/kernel-abi` + `@asteros/compiler-core` (`BlueprintBuilder`, `createSlotRuntime`, `syncList`, `flush`) directly.
 
 ## Development & Release (npm OIDC Trusted Publishing)
 

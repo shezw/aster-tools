@@ -103,8 +103,8 @@ export async function runInspect(cwd, targetArg, { json = false, binary = false,
 export async function runBuild(cwd, flags = {}) {
   const cfg = (await loadConfig(cwd, flags.config)) || {};
   const framework = flags.framework || cfg.framework || 'vue';
-  if (!['vue', 'react', 'vanilla'].includes(framework)) {
-    throw new Error(`Unsupported framework "${framework}". Use "vue", "react", or "vanilla".`);
+  if (!['vue', 'react', 'vanilla', 'slot'].includes(framework)) {
+    throw new Error(`Unsupported framework "${framework}". Use "vue", "react", "vanilla", or "slot".`);
   }
   const defaultEntry = framework === 'react' ? 'src/main.tsx' : 'src/main.ts';
   const entry = resolve(cwd, flags.entry || cfg.entry || defaultEntry);
@@ -210,7 +210,11 @@ export async function runBuild(cwd, flags = {}) {
     for (const w of cssWarnings) {
       console.warn(`[aster-opt:css] ${w.file}:${w.line} (${w.code}): ${w.message}`);
     }
-    const modeTag = framework === 'vanilla' ? 'vanilla-opt' : `${framework}-slot`;
+    const modeTag = framework === 'vanilla'
+      ? 'vanilla-opt'
+      : framework === 'slot'
+        ? 'slot-abi'
+        : framework;
     console.log(`\nBuilt [${modeTag}] -> ${outDir} (app.js: ${(jsBytes / 1024).toFixed(1)} KB, css: ${(cssBytes / 1024).toFixed(1)} KB)`);
   }
 
@@ -230,11 +234,11 @@ function usage() {
   console.log(`Aster Web Optimization & SLOT CLI (npm, pnpm & bun compatible)
 
 Commands:
-  aster build [--config <file>] [--framework vue|react|vanilla]
+  aster build [--config <file>] [--framework vue|react|vanilla|slot]
               [--no-minify] [--no-optimize] [--prune-css] [--json]
               [--accel] [--arch host|arm64|arm32|x86_64|riscv64|riscv32|none]
               [--astbc] [--astp <out.astp>] [--tools-dir <dir>]
-      Build Vue/React SLOT or Vanilla JS/CSS app with offline JS -O2 & CSS optimization
+      Build Vue, React, Vanilla JS/CSS, or Kernel SLOT ABI app with offline JS -O2 & CSS optimization
 
   aster inspect [path] [--json] [--binary] [--tools-dir <dir>]
       Analyze SLOT coverage, CSS MCU diagnostics, or validate binary artifacts (.pbt/.cssb/.jsb/.astbc/.astb/.astf)`);

@@ -90,7 +90,7 @@ test('create-aster-app detectPm supports npm, pnpm, and bun', () => {
   assert.equal(detectPm('bun'), 'bun');
 });
 
-for (const template of ['vue', 'react', 'vanilla']) {
+for (const template of ['vue', 'react', 'vanilla', 'slot']) {
   test(`create-aster-app E2E scaffold + inspect + build (${template})`, async () => {
     const tmp = await mkdtemp(join(tmpdir(), `aster-${template}-`));
     try {

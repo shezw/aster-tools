@@ -7,16 +7,19 @@
 ## 快速开始
 
 ```bash
-# Vue 3 -> Aster Kernel SLOT ABI v1 + JS/CSS 优化
+# 标准 Vue 3（照常写 Vue 代码，构建期由 @asteros/plugin-vue 自动优化编译）
 npm create aster-app my-vue-app -- --template vue
 pnpm create aster-app my-vue-app --template vue
 bun create aster-app my-vue-app --template vue
 
-# React TSX -> Aster Kernel SLOT ABI v1 + JS/CSS 优化
+# 标准 React TSX（照常写 React 代码，构建期由 @asteros/plugin-react 自动优化编译）
 pnpm create aster-app my-react-app --template react
 
-# 纯 JS/TS + CSS -> JS -O2 静态优化 + CSS 裁剪与嵌入式诊断
+# 纯 JS/TS + CSS（JS -O2 静态优化 + CSS 裁剪与嵌入式诊断）
 pnpm create aster-app my-vanilla-app --template vanilla
+
+# Aster 原生 Kernel SLOT ABI v1（直调 BlueprintBuilder + createSlotRuntime，零框架开销）
+pnpm create aster-app my-slot-app --template slot
 ```
 
 进入生成的项目目录：
@@ -42,10 +45,11 @@ pnpm build     # 生成优化后的离线包 dist/index.html + dist/app.js
 
 每套脚手架与接入方式均提供经过 CI 实测的可运行示例：
 
-- [`examples/vue-slot`](examples/vue-slot/README.md) — Vue 3 SFC 编译为 `.astb` SLOT 蓝图 + JS/CSS 优化。
-- [`examples/react-slot`](examples/react-slot/README.md) — React TSX 编译为 `.astb` SlotBlocks + 零 VDOM Hook。
-- [`examples/vanilla-js-css`](examples/vanilla-js-css/README.md) — 零框架 TS/JS + CSS 经 `@asteros/optimizer` 优化（含未使用 CSS 规则裁剪）。
+- [`examples/vue`](examples/vue/README.md) — 标准 Vue 3 SFC 工程，构建期由 `@asteros/plugin-vue` 全自动优化，业务代码零侵入。
+- [`examples/react`](examples/react/README.md) — 标准 React TSX 工程，构建期由 `@asteros/plugin-react` 全自动优化，业务代码零侵入。
+- [`examples/vanilla`](examples/vanilla/README.md) — 纯 TS/JS + CSS 工程，经 `@asteros/optimizer` 优化（含未使用 CSS 规则裁剪）。
 - [`examples/vite-plugin`](examples/vite-plugin/README.md) — 在已有 Vite 项目中直接接入 `@asteros/plugin-vue` + `@asteros/optimizer`。
+- [`examples/slot-abi`](examples/slot-abi/README.md) — Aster 专有 **Kernel SLOT ABI v1** 显式示例，直接使用 `@asteros/kernel-abi` + `@asteros/compiler-core`（`BlueprintBuilder`、`createSlotRuntime`、`syncList`、`flush`）。
 
 ## 本地开发与 npm OIDC 可信发布流程
 

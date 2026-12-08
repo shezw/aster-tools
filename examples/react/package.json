@@ -1,0 +1,22 @@
+{
+  "name": "@asteros/example-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "aster build",
+    "inspect": "aster inspect",
+    "build:dev": "aster build --no-minify --no-optimize"
+  },
+  "dependencies": {
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*",
+    "@asteros/plugin-react": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "@asteros/optimizer": "workspace:*",
+    "create-aster-app": "workspace:*"
+  }
+}

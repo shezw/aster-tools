@@ -1,5 +1,5 @@
 {
-  "name": "@asteros/example-vanilla-js-css",
+  "name": "@asteros/example-slot-abi",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,10 @@
     "build": "aster build",
     "inspect": "aster inspect",
     "build:dev": "aster build --no-minify --no-optimize"
+  },
+  "dependencies": {
+    "@asteros/kernel-abi": "workspace:*",
+    "@asteros/compiler-core": "workspace:*"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

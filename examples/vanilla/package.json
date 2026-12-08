@@ -1,5 +1,5 @@
 {
-  "name": "@asteros/example-react-slot",
+  "name": "@asteros/example-vanilla",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,11 +7,6 @@
     "build": "aster build",
     "inspect": "aster inspect",
     "build:dev": "aster build --no-minify --no-optimize"
-  },
-  "dependencies": {
-    "@asteros/kernel-abi": "workspace:*",
-    "@asteros/compiler-core": "workspace:*",
-    "@asteros/plugin-react": "workspace:*"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

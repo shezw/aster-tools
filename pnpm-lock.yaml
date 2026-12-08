@@ -42,7 +42,7 @@ importers:
         specifier: ^3.5.13
         version: 3.5.47(typescript@5.9.3)
 
-  examples/react-slot:
+  examples/react:
     dependencies:
       '@asteros/compiler-core':
         specifier: workspace:*
@@ -67,7 +67,29 @@ importers:
         specifier: ^5.9.0
         version: 5.9.3
 
-  examples/vanilla-js-css:
+  examples/slot-abi:
+    dependencies:
+      '@asteros/compiler-core':
+        specifier: workspace:*
+        version: link:../../packages/compiler-core
+      '@asteros/kernel-abi':
+        specifier: workspace:*
+        version: link:../../packages/kernel-abi
+    devDependencies:
+      '@asteros/optimizer':
+        specifier: workspace:*
+        version: link:../../packages/optimizer
+      create-aster-app:
+        specifier: workspace:*
+        version: link:../../packages/create-aster-app
+      esbuild:
+        specifier: ^0.25.0
+        version: 0.25.12
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+
+  examples/vanilla:
     devDependencies:
       '@asteros/optimizer':
         specifier: workspace:*
@@ -104,7 +126,7 @@ importers:
         specifier: ^6.2.0
         version: 6.4.6
 
-  examples/vue-slot:
+  examples/vue:
     dependencies:
       '@asteros/compiler-core':
         specifier: workspace:*

@@ -12,10 +12,11 @@ Framework-agnostic Aster Kernel SLOT ABI v1 IR, `.astb` binary blueprint builder
 ## Usage
 
 ```js
-import { BlueprintBuilder, CompilerReport } from '@asteros/compiler-core';
+import { BlueprintBuilder } from '@asteros/compiler-core';
 
-const bp = new BlueprintBuilder();
-const root = bp.addElement('div', -1, [['class', 'card']]);
-bp.addText('Hello Aster', root);
-const astbBytes = bp.build();
+const bp = new BlueprintBuilder('card');
+const root = bp.addElement('div', null, { cls: 'card' });
+const textNode = bp.addText('Hello Aster', root);
+bp.exportSlot(textNode);
+const astbBytes = bp.encode();
 ```
