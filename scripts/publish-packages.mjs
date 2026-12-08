@@ -20,10 +20,30 @@ const dryRun = process.argv.includes('--dry-run');
 const useProvenance = process.argv.includes('--provenance') && !process.argv.includes('--no-provenance');
 
 async function isPublished(name, version) {
-  const encoded = name.startsWith('@') ? `@${encodeURIComponent(name.slice(1))}` : encodeURIComponent(name);
-  const url = `https://registry.npmjs.org/${encoded}/${encodeURIComponent(version)}`;
-  const res = await fetch(url, { method: 'GET' });
-  return res.status === 200;
+  // Note: npm registry only supports /<pkg>/<version> for unscoped packages;
+  // scoped packages must query the abbreviated packument and check `versions`.
+  const url = `https://registry.npmjs.org/${name}`;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: { Accept: 'application/vnd.npm.install-v1+json' },
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (res.status === 404) return false;
+      if (res.status === 200) {
+        const data = await res.json();
+        return Boolean(data?.versions && Object.prototype.hasOwnProperty.call(data.versions, version));
+      }
+      throw new Error(`HTTP ${res.status} querying ${url}`);
+    } catch (err) {
+      if (attempt === 4) throw err;
+      const waitMs = attempt * 2000;
+      console.warn(`[WARN] registry check for ${name} failed (attempt ${attempt}/4): ${err.cause?.code || err.message}; retrying in ${waitMs}ms...`);
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  }
+  return false;
 }
 
 for (const rel of ORDERED_PACKAGES) {
